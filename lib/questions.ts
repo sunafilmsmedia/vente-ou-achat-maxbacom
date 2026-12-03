@@ -38,12 +38,11 @@ export const QUESTIONS: QuestionDef[] = [
   {
     id: "hasBrokerContract",
     kind: "choice",
-    title: "As-tu actuellement un contrat de courtage signé avec un autre courtier immobilier ?",
-    subtitle: "Pour la vente de ta propriété actuelle ou l'achat de la prochaine.",
+    title: "As-tu un contrat de courtage signé avec un autre courtier ?",
     autoAdvance: true,
     choices: [
-      { value: "non", label: "Non, je n'ai pas de contrat signé" },
-      { value: "oui", label: "Oui, j'ai un contrat signé avec un autre courtier" },
+      { value: "non", label: "Non" },
+      { value: "oui", label: "Oui" },
     ],
   },
 
