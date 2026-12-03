@@ -22,7 +22,6 @@ const AUTO_ADVANCE_MS = 220;
 const STEP_NAMES: Record<string, string> = {
   hasBrokerContract: "contrat_courtage_existant",
   reasonForChange: "raison_changement",
-  searchStage: "etape_recherche",
   currentPropertyType: "type_propriete_actuelle",
   currentCity: "ville_actuelle",
   currentPropertyValue: "valeur_propriete_actuelle",
@@ -36,7 +35,6 @@ const STEP_NAMES: Record<string, string> = {
 const CHOICE_FIELDS = new Set([
   "hasBrokerContract",
   "reasonForChange",
-  "searchStage",
   "currentPropertyType",
   "currentPropertyValue",
   "ownershipDuration",
@@ -253,14 +251,6 @@ function QuestionRenderer({ question, answers, onUpdate }: RendererProps) {
           choices={choices!}
           value={answers.reasonForChange}
           onChange={(v) => onUpdate({ reasonForChange: v as Answers["reasonForChange"] }, !!autoAdvance)}
-        />
-      );
-    case "searchStage":
-      return (
-        <ChoiceQuestion
-          choices={choices!}
-          value={answers.searchStage}
-          onChange={(v) => onUpdate({ searchStage: v as Answers["searchStage"] }, !!autoAdvance)}
         />
       );
     case "currentPropertyType":

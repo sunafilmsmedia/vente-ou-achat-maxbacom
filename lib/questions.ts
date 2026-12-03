@@ -3,7 +3,6 @@ import type { Answers } from "./types";
 export type QuestionId =
   | "hasBrokerContract"
   | "reasonForChange"
-  | "searchStage"
   | "currentPropertyType"
   | "currentCity"
   | "currentPropertyValue"
@@ -58,18 +57,6 @@ export const QUESTIONS: QuestionDef[] = [
       { value: "plus_petite", label: "Je souhaite une propriété plus petite" },
       { value: "quartier_ville", label: "Je veux changer de quartier ou de ville" },
       { value: "autre", label: "Autre raison", hint: "Qualité de vie, dépenses, changement personnel…" },
-    ],
-  },
-  {
-    id: "searchStage",
-    kind: "choice",
-    title: "As-tu déjà commencé à chercher ta prochaine propriété ?",
-    autoAdvance: true,
-    choices: [
-      { value: "trouve", label: "Oui, j'ai trouvé une propriété qui m'intéresse" },
-      { value: "visite", label: "Oui, je visite actuellement des propriétés" },
-      { value: "annonces", label: "Oui, je regarde les annonces en ligne" },
-      { value: "pas_commence", label: "Non, je veux d'abord savoir quoi faire avec ma propriété actuelle" },
     ],
   },
 
@@ -182,7 +169,6 @@ export function isAnswered(q: QuestionDef, a: Answers): boolean {
   switch (q.id) {
     case "hasBrokerContract": return !!a.hasBrokerContract;
     case "reasonForChange": return !!a.reasonForChange;
-    case "searchStage": return !!a.searchStage;
     case "currentPropertyType": return !!a.currentPropertyType;
     case "currentCity": return Array.isArray(a.currentCity) && a.currentCity.length >= 1;
     case "currentPropertyValue": return !!a.currentPropertyValue;
